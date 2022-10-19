@@ -16,16 +16,17 @@ Ejecutar `create-next-app <nombre-de-tu-app>` instala algunas dependencias como 
  `next` y `eslint`.
 
 Además que por defecto crea un directorio con el nombre de tu app y dentro de él también crea lo siguiente:
-|_ 📂 node_modules
-|_ 📂 pages
-|_ 📂 public
-|_ 📂 styles
-📜 .eslintrc.json
-📜 .gitignore
-📜 next.config.js
-📜 package-lock.json
-📜 package.json
-📜 README
+
+* |_ 📂 node_modules
+* |_ 📂 pages
+* |_ 📂 public
+* |_ 📂 styles
+* 📜 .eslintrc.json
+* 📜 .gitignore
+* 📜 next.config.js
+* 📜 package-lock.json
+* 📜 package.json
+* 📜 README
 
 Dentro del `package.json` se crean los siguientes scripts que incluyen algunos comandos de Next CLI
 
