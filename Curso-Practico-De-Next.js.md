@@ -11,3 +11,29 @@ Next.js es un marco de desarrollo de código abierto construido sobre Node.js qu
 
 En este curso se utilizará la versión 12 de Next.js y React 18. Se llevará a cabo la optimización del anterior proyecto realizado con webpack.
 
+# Primeros pasos en Next.js
+Ejecutar `create-next-app <nombre-de-tu-app>` instala algunas dependencias como `react`, `react-dom`, 
+ `next` y `eslint`.
+
+Además que por defecto crea un directorio con el nombre de tu app y dentro de él también crea lo siguiente:
+|_ 📂 node_modules
+|_ 📂 pages
+|_ 📂 public
+|_ 📂 styles
+📜 .eslintrc.json
+📜 .gitignore
+📜 next.config.js
+📜 package-lock.json
+📜 package.json
+📜 README
+
+Dentro del `package.json` se crean los siguientes scripts que incluyen algunos comandos de Next CLI
+
+```json
+"scripts": {
+  "dev": "next dev",
+  "build": "next build",
+  "start": "next start",
+  "lint": "next lint"
+}
+```
