@@ -103,3 +103,31 @@ module.exports = {
 ```npm
 npm install prettier eslint-plugin-prettier eslint-plugin-jsx-a11y eslint-config-prettier eslint-config-next
 ```
+
+## next.config.js
+
+En este archivo podemos habilitar el modo estricto de `react`, propiedades como `customKey` para poder trabajar en la nube, el `basePath` de la app, si queremos compresión, o incluso las redirecciones para cuando trabajemos con rutas, un archivo de ejemplo se vería algo así:
+
+```js
+/** @type {import('next').NextConfig} */
+const nextConfig = {
+  reactStrictMode: true,
+  swcMinify: true,
+  env: {
+    customKey: 'customValue',
+  },
+  basePath: '/dist',
+  compress: true,
+  async redirects() {
+    return [
+      {
+        source: '/ejemplo',
+        destination: '/example o URL',
+        permanent: true,
+      }
+    ]
+  }
+}
+
+module. Exports = nextConfig
+```
