@@ -154,3 +154,85 @@ export default MyApp;
 No se olviden de verificar que todos los `hooks` estén en nuestro `jsconfig.json`.
 
 > Para `Next.js` ya no vamos a trabajar con `BrowserRoutes`
+
+## next/image: assets en Next.js
+
+Para trabajar nuestras imágenes necesitamos usar un recurso que provee Next, vamos a buscar todos los componentes donde estemos trabajando con imágenes y vamos a agregar el siguiente `import`:
+
+```jsx
+import Image from 'next/image';
+```
+
+Y luego reemplazamos todas las etiqutes `img` por `Image` solo el texto. Con esto agregamos una capa de performance para mejorar el rendimiento de nuestra app.
+
+## Lista de Productos
+
+Ahora vemos que en nuestro `index.js` tenemos el componente `Header` como hijo, pero lo ideal sería que se mostrara en todas las vistas, así que lo vamos a mover a `_app.js`
+
+```js
+import AppContext from '@context/AppContext';
+import useInitialState from '@hooks/useInitialState';
+import Header from '@components/Header';
+
+import '@styles/globals.css';
+
+function MyApp({ Component, pageProps }) {
+  const initialState = useInitialState();
+
+  return (
+    <AppContext.Provider value={initialState} >
+      <Header />
+      <Component {...pageProps} />
+    </AppContext.Provider>
+  );
+}
+
+export default MyApp;
+```
+
+Y en nuestro archivo `index.js` ahora vamos a agregar el componente `ProductList`.
+
+```js
+import ProductList from "@containers/ProductList";
+
+export default function Home() {
+  return (
+    <>
+      <ProductList />
+    </>
+  );
+};
+```
+
+Y como los productos los obteníamos consumiendo una API corremos un comando para la siguiente dependencia
+
+```npm
+npm install axios
+```
+
+También es necesario modificar el `custom hook` `useGetProducts.js` para que no tengamos inconvenientes, remplazamos la función `useEffect` por.
+
+```js
+useEffect(() => {
+    (async () => {
+        const response = await axios(API);
+        setProducts(response.data);
+    })();
+}, []);
+```
+
+Dentro de `ProductItem.jsx` vamos a reemplzar `Image` por
+
+```jsx
+<Image 
+  loader={() => product.images[0]}
+  src={product.images[0]} 
+  alt={product.title}
+  width="100%"
+  height="100%"
+  layout="responsive"
+  onClick={() => handleToggleProductInfo(product)} 
+/>
+```
+
+
