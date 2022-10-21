@@ -91,7 +91,10 @@ Y en la etiqueta contenedora del `return` agregamos los estilos, de la siguiente
 
 Repetimos este proceso de los estilos por cada componente que lo necesite.
 
-> También es necesario hacerlo para cada clase `styles.ejemplo`, `styles['eje-mplo']` o ` `${styles.ejemplo}` ${styles['a-si']}`
+> También es necesario hacerlo para cada clase `styles.ejemplo`, `styles['eje-mplo']` o 
+```js
+className={`${styles.ejemplo} ${styles['a-si']}`}
+```
 
 3. En el archivo `_vars.scss` vamos a modificarlo así:
 
