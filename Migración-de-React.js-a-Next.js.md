@@ -91,6 +91,8 @@ Y en la etiqueta contenedora del `return` agregamos los estilos, de la siguiente
 
 Repetimos este proceso de los estilos por cada componente que lo necesite.
 
+> También es necesario hacerlo para cada clase `styles.ejemplo`, `styles['eje-mplo']` o ` `${styles.ejemplo}` ${styles['a-si']}`
+
 3. En el archivo `_vars.scss` vamos a modificarlo así:
 
 ```scss
@@ -120,4 +122,32 @@ const nextConfig = {
 module.exports = nextConfig
 ```
 
-Con esto ya deberiamos solucionar todos los problemas de estilos.
+Con esto ya deberíamos solucionar todos los problemas de estilos.
+
+## React Context en el Header
+
+Antes nosotros teníamos dentro de `routes` nuestro archivo `App.jsx` donde iniciabamos el contexto de nuestra aplicación, pero ahora este ya no va a ser la base de nuestro proyecto, por lo que tenemos que cambiarlo.
+
+1. Nos movemos a `pages` y veremos que nuestro archivo `index.js` ahora será la base de la app, pero necesitamos subir un nivel más para agregar nuestro `context`, por esto nos referimos al archivo `_app.js` que aunque no es interpretado como ruta, si contiene el contexto de nuestra app, en el hacemos los siguientes cambios.
+
+```js
+import '@styles/globals.css';
+import AppContext from '@context/AppContext';
+import useInitialState from '@hooks/useInitialState';
+
+function MyApp({ Component, pageProps }) {
+  const initialState = useInitialState();
+
+  return (
+    <AppContext.Provider value={initialState} >
+      <Component {...pageProps} />
+    </AppContext.Provider>
+  );
+}
+
+export default MyApp;
+```
+
+No se olviden de verificar que todos los `hooks` estén en nuestro `jsconfig.json`.
+
+> Para `Next.js` ya no vamos a trabajar con `BrowserRoutes`
