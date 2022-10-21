@@ -235,4 +235,26 @@ Dentro de `ProductItem.jsx` vamos a reemplzar `Image` por
 />
 ```
 
+## Páginas en Next.js
+
+Como mencione ya no trabajamos con `BrowserRoutes`, así que para trabajar rutas `Nest` solo necesitamos agregar en `pages` un archivo con `<nombreComponente>.js` y copiamos el contenido de su `.jsx` correspondiente, esto más los demás temas que hemos trabajado en esta sección.
+
+Hacemos eso para cada archivo de `templates`.
+
+### Problema de Dominio
+
+Cuando traemos imágenes de una API es necesario asignar el dominio en `next.config.js` de la siguiente forma
+
+```js
+/** @type {import('next').NextConfig} */
+const nextConfig = {
+  reactStrictMode: true,
+  swcMinify: true,
+  images: {
+    domains: ['placeimg.com', 'api*lorem.space'],
+  },
+}
+
+module. Exports = nextConfig
+```
 
