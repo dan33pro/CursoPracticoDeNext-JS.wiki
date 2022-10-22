@@ -258,3 +258,26 @@ const nextConfig = {
 module. Exports = nextConfig
 ```
 
+## next/link: enlaces en Next.js
+
+1. En donde necesitemos redirigir vamos a importar, ejemplo `MyOrder.jsx`
+
+```jsx
+import Link from 'next/link';
+```
+2. Canbiamos el `button` por el componenete `Link`
+
+````jsx
+<Link className={styles['primary-button']} href="/checkout">
+    Checkout
+</Link>
+```
+
+3. También puede ser en el `Header.jsx`
+
+```jsx
+<Link href="/">
+    <Image src={logoYS} alt="logo" className={styles['nav-logo']} />
+</Link>
+```
+
