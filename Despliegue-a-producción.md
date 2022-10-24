@@ -98,3 +98,12 @@ npm run lint
 
 
 2. Hasta que no se reparen los errores no se podrá enviar a producción, para ajustes básicos como ; y tras cosas vamos a agregar en `package.json` el comando `"lint:fix": "eslint src/ --fix"` y lo corremos. Nos permitirá ir corrigiendo algunos errores y nos dara la documentación sobre algunas sugerencias.
+
+## Corrección de Bugs
+
+1. Una vez solucionados todos los problemas de compilación corremos el comando, que nos perimitira ver lo que se ha preparado en `build` para ver que funcione correctamente.
+
+```npm
+npm run start
+```
+
