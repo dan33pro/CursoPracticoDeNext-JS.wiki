@@ -107,3 +107,6 @@ npm run lint
 npm run start
 ```
 
+## Deployment en Vercel
+
+Para hacer el despliegue en Vercel basta con tener una cuenta en el sitio y hacerlo todo desde la interfaz grafica de ahí, es muy intuitivo y sencillo, muy similar a Netlify pero mejor.
